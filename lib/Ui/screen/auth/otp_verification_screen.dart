@@ -514,7 +514,7 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               // Logo
-              Image.asset('assets/images/logo.png', height: 120, width: 120),
+              Image.asset('assets/images/logo.png', height: 150, width: 120),
               const SizedBox(height: 28),
 
               // Header with yellow accent bar

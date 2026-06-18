@@ -1036,6 +1036,7 @@
 //     }
 //   }
 // }
+
 import 'package:apex_investment_project/Ui/screen/kyc_gate_screen.dart';
 import 'package:apex_investment_project/viewmodels/kyc_view_model.dart';
 import 'package:flutter/material.dart';

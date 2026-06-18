@@ -138,6 +138,7 @@ class MyApp extends StatelessWidget {
         ),
         '/TransactionDetailsScreen': (context) =>
             const TransactionDetailsScreen(),
+            
         '/withdraw': (context) => const WithdrawScreen(),
         '/p2p': (context) => const P2PTransferScreen(),
         '/purchaseApex': (context) => const PurchaseApexScreen(),
