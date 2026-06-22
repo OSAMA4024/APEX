@@ -8331,6 +8331,55 @@ class MiningViewModel extends ChangeNotifier {
     super.dispose();
   }
 
+  /// Resets all mining state on logout
+  Future<void> resetOnLogout() async {
+    try {
+      _stopPingTimer();
+      _stopLocalTicker();
+      _cancelAdRetryTimer();
+      _disposeRewardedAd();
+
+      // Reset all state variables to their initial values
+      progress = 0;
+      timeRemainingSeconds = 0;
+      adsRemaining = 0;
+      tokenMined = false;
+      requiresRestart = false;
+      boostActive = false;
+      adsWatched = 0;
+      hoursPerToken = 24;
+      minedAmount = 0;
+      sessionStatus = 'idle';
+      isLoading = false;
+      isWatchingAd = false;
+      isRewardedAdLoading = false;
+      isRewardedAdReady = false;
+      errorMessage = null;
+      lastMinedAt = null;
+
+      miningWallet = 0;
+      accountBalance = 0;
+      migrationStatus = null;
+      migrationRejectionReason = null;
+      migrationRequestedAt = null;
+      migrationReviewedAt = null;
+      isSubmittingMigration = false;
+
+      _isInitialized = false;
+      _userStoppedMining = false;
+      _currentSessionId = null;
+      _rewardedAdUnitIndex = 0;
+      _currentRewardedAdUnitId = null;
+      _adRetryCount = 0;
+      _rewardedAdAttempts.clear();
+
+      debugPrint('[MiningViewModel] Reset on logout');
+      _safeNotify();
+    } catch (e) {
+      debugPrint('[MiningViewModel] Error resetting on logout: $e');
+    }
+  }
+
   void _safeNotify() {
     if (_isDisposed) return;
     notifyListeners();

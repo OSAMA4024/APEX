@@ -3262,7 +3262,7 @@ class _P2PTransferScreenState extends State<P2PTransferScreen> {
                                 // ── FIX: always show Date row; use
                                 // _formatDate which now handles all ISO
                                 // variants and never silently hides the row.
-                                //    _historyRow('Date', _formatDate(rawDate)),
+                                _historyRow('Date', _formatDate(rawDate)),
                                 if (note.trim().isNotEmpty)
                                   _historyRow('Note', note),
                               ],

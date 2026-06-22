@@ -132,4 +132,9 @@ class HomeViewModel extends ChangeNotifier {
     ];
     notifyListeners();
   }
+
+  /// Resets all home view state on logout
+  Future<void> resetOnLogout() async {
+    reset();
+  }
 }

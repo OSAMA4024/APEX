@@ -182,6 +182,11 @@ class TransactionViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Resets all transaction state on logout
+  Future<void> resetOnLogout() async {
+    reset();
+  }
+
   @override
   void dispose() {
     super.dispose();

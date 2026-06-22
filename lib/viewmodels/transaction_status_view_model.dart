@@ -78,4 +78,9 @@ class TransactionStatusViewModel extends ChangeNotifier {
     _transactionData = null;
     notifyListeners();
   }
+
+  /// Resets all transaction status state on logout
+  Future<void> resetOnLogout() async {
+    reset();
+  }
 }

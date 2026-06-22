@@ -110,4 +110,14 @@ class KycViewModel extends ChangeNotifier {
     _successMessage = null;
     notifyListeners();
   }
+
+  /// Resets all KYC state on logout
+  Future<void> resetOnLogout() async {
+    _isLoading = false;
+    _isSubmitting = false;
+    _errorMessage = null;
+    _successMessage = null;
+    _kycData = null;
+    notifyListeners();
+  }
 }

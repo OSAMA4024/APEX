@@ -446,4 +446,18 @@ class RankViewModel extends ChangeNotifier {
     final remaining = totalLegsCount - completedLegsCount;
     return remaining < 0 ? 0 : remaining;
   }
+
+  /// Resets all rank state on logout
+  Future<void> resetOnLogout() async {
+    _isLoading = false;
+    _isClaimingReward = false;
+    _isRecalculating = false;
+    _errorMessage = null;
+    _recalculateMessage = null;
+    _payload = null;
+    _legsPayload = null;
+    _allRanksPayload = null;
+    _rewardsPayload = null;
+    notifyListeners();
+  }
 }

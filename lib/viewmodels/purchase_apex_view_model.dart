@@ -184,4 +184,16 @@ class PurchaseApexViewModel extends ChangeNotifier {
       notifyListeners();
     }
   }
+
+  /// Resets all purchase apex state on logout
+  Future<void> resetOnLogout() async {
+    _isLoading = false;
+    _isProfileLoading = false;
+    _errorMessage = null;
+    _accountBalance = 0;
+    _p2pWalletBalance = 0;
+    _apexCoins = 0;
+    _apexCoinToDollarRate = 1.0;
+    notifyListeners();
+  }
 }

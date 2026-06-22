@@ -86,6 +86,11 @@ class ProfileViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Resets all profile state on logout
+  Future<void> resetOnLogout() async {
+    clearProfile();
+  }
+
   Future<Map<String, dynamic>> updateProfile({
     required String fullName,
     required String phoneNumber,

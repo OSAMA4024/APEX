@@ -684,15 +684,25 @@ class _LoginScreenState extends State<LoginScreen> {
       final savedEmail = prefs.getString('saved_email') ?? '';
       final savedPassword = prefs.getString('saved_password') ?? '';
       final rememberMe = prefs.getBool('remember_me') ?? false;
+
+      debugPrint(
+        '[LoginScreen] Loading credentials - rememberMe: $rememberMe, email: $savedEmail',
+      );
+
       if (rememberMe && savedEmail.isNotEmpty) {
         setState(() {
           _emailController.text = savedEmail;
           _passwordController.text = savedPassword;
           _rememberMe = rememberMe;
         });
+        debugPrint('[LoginScreen] Credentials restored successfully');
+      } else {
+        debugPrint(
+          '[LoginScreen] No saved credentials to restore (rememberMe: $rememberMe, emailEmpty: ${savedEmail.isEmpty})',
+        );
       }
     } catch (e) {
-      print('Error loading credentials: $e');
+      debugPrint('[LoginScreen] Error loading credentials: $e');
     }
   }
 
@@ -703,13 +713,17 @@ class _LoginScreenState extends State<LoginScreen> {
         await prefs.setString('saved_email', _emailController.text.trim());
         await prefs.setString('saved_password', _passwordController.text);
         await prefs.setBool('remember_me', true);
+        debugPrint(
+          '[LoginScreen] Credentials saved: ${_emailController.text.trim()}',
+        );
       } else {
         await prefs.remove('saved_email');
         await prefs.remove('saved_password');
         await prefs.setBool('remember_me', false);
+        debugPrint('[LoginScreen] Credentials cleared (Remember Me unchecked)');
       }
     } catch (e) {
-      print('Error saving credentials: $e');
+      debugPrint('[LoginScreen] Error saving credentials: $e');
     }
   }
 

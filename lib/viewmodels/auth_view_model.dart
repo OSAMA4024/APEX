@@ -162,4 +162,9 @@ class AuthViewModel extends ChangeNotifier {
     _savedEmail = null;
     notifyListeners();
   }
+
+  /// Resets all auth state on logout
+  Future<void> resetOnLogout() async {
+    reset();
+  }
 }

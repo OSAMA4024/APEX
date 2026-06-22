@@ -2298,6 +2298,7 @@ import 'package:apex_investment_project/Ui/screen/referrellevel.dart';
 import 'package:flutter/material.dart';
 import 'package:apex_investment_project/core/theme/appcolors.dart';
 import 'package:apex_investment_project/services/api_client.dart';
+import 'package:apex_investment_project/services/logout_service.dart';
 
 class Coustomappbar extends StatefulWidget implements PreferredSizeWidget {
   final String? profilePictureUrl;
@@ -2780,18 +2781,19 @@ class _ProfileDialog extends StatelessWidget {
                         Navigator.pop(dialogCtx);
 
                         try {
-                          await ApiClient.clearToken();
+                          // Use the comprehensive LogoutService for proper cleanup
+                          await LogoutService.performLogout(ctx);
                         } catch (e) {
-                          debugPrint('clearToken error: $e');
-                        }
+                          debugPrint('Logout error: $e');
 
-                        // 2. Navigate using rootContext (the appbar's scaffold
-                        //    context) — still valid after dialog is gone
-                        if (ctx.mounted) {
-                          Navigator.of(
-                            ctx,
-                            rootNavigator: true,
-                          ).pushNamedAndRemoveUntil('/login', (route) => false);
+                          if (ctx.mounted) {
+                            ScaffoldMessenger.of(ctx).showSnackBar(
+                              SnackBar(
+                                content: Text('Logout failed: $e'),
+                                backgroundColor: Colors.red,
+                              ),
+                            );
+                          }
                         }
                       },
                       child: Container(
